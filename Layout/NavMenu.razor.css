@@ -1,0 +1,74 @@
+.top-row {
+    height: 3.5rem;
+    background-color: #ffc0cb; /* rosa claro */
+}
+
+.navbar-brand {
+    font-size: 1.1rem;
+}
+
+.bi {
+    display: inline-block;
+    position: relative;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.75rem;
+    top: -1px;
+    background-size: cover;
+}
+
+/* Íconos siguen en blanco para contraste */
+.bi-house-door-fill-nav-menu,
+.bi-plus-square-fill-nav-menu,
+.bi-list-nested-nav-menu {
+    filter: brightness(0) invert(1);
+}
+
+.nav-item {
+    font-size: 0.9rem;
+    padding-bottom: 0.5rem;
+}
+
+.nav-item:first-of-type {
+    padding-top: 1rem;
+}
+
+.nav-item:last-of-type {
+    padding-bottom: 1rem;
+}
+
+.nav-item ::deep a {
+    color: #ffffff; /* texto blanco */
+    border-radius: 4px;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    line-height: 3rem;
+    background-color: #ffb6c1; /* fondo rosado */
+}
+
+.nav-item ::deep a.active {
+    background-color: #ff69b4; /* rosa intenso para activo */
+    color: white;
+}
+
+.nav-item ::deep a:hover {
+    background-color: #ffc0cb; /* hover rosado claro */
+    color: white;
+}
+
+@media (min-width: 641px) {
+    .navbar-toggler {
+        display: none;
+    }
+
+    .collapse {
+        display: block;
+    }
+    
+    .nav-scrollable {
+        height: calc(100vh - 3.5rem);
+        overflow-y: auto;
+        background-color: #ffe4e1; /* rosado muy suave */
+    }
+}

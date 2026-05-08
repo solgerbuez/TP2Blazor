@@ -1,0 +1,60 @@
+﻿@page "/lista-personas"
+
+@using TP2Blazor.Models
+
+<h3 class="mb-4">Lista de Personas</h3>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Imagen</th>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Domicilio</th>
+            <th>Fecha Nacimiento</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var persona in personas)
+        {
+            <tr>
+                <td>
+                    <img src="@persona.RutaImagen"
+                         width="60"
+                         height="60"
+                         class="rounded-circle" />
+                </td>
+
+                <td>@persona.Id</td>
+                <td>@persona.NombreCompleto</td>
+                <td>@persona.Email</td>
+                <td>@persona.Domicilio</td>
+                <td>@persona.FechaNacimiento.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+
+    List<Persona> personas = new();
+
+    protected override void OnInitialized()
+    {
+        personas = new List<Persona>()
+        {
+            new Persona { Id=1, NombreCompleto="Juan Perez", Email="juan@gmail.com", Domicilio="Calle 123", FechaNacimiento=new DateTime(1999,5,10), RutaImagen="images/juan.jpg"},
+            new Persona { Id=2, NombreCompleto="Ana Lopez", Email="ana@gmail.com", Domicilio="Calle 456", FechaNacimiento=new DateTime(2000,7,15), RutaImagen="images/ana.jpg"},
+            new Persona { Id=3, NombreCompleto="Carlos Diaz", Email="carlos@gmail.com", Domicilio="Calle 789", FechaNacimiento=new DateTime(1998,3,20), RutaImagen="images/carlos.jpg"},
+            new Persona { Id=4, NombreCompleto="Maria Gomez", Email="maria@gmail.com", Domicilio="Av Siempre Viva", FechaNacimiento=new DateTime(2001,1,5), RutaImagen="images/maria.jpg"},
+            new Persona { Id=5, NombreCompleto="Pedro Ruiz", Email="pedro@gmail.com", Domicilio="San Martin", FechaNacimiento=new DateTime(1997,8,11), RutaImagen="images/pedro.jpg"},
+            new Persona { Id=6, NombreCompleto="Laura Torres", Email="laura@gmail.com", Domicilio="Belgrano", FechaNacimiento=new DateTime(2002,9,9), RutaImagen="images/laura.jpg"},
+            new Persona { Id=7, NombreCompleto="Diego Castro", Email="diego@gmail.com", Domicilio="Mitre", FechaNacimiento=new DateTime(1996,4,4), RutaImagen="images/diego.jpg"},
+            new Persona { Id=8, NombreCompleto="Sofia Ramos", Email="sofia@gmail.com", Domicilio="Rivadavia", FechaNacimiento=new DateTime(2003,12,1), RutaImagen="images/sofia.jpg"},
+            new Persona { Id=9, NombreCompleto="Miguel Silva", Email="miguel@gmail.com", Domicilio="Urquiza", FechaNacimiento=new DateTime(1995,10,18), RutaImagen="images/miguel.jpg"},
+            new Persona { Id=10, NombreCompleto="Lucia Fernandez", Email="lucia@gmail.com", Domicilio="Lavalle", FechaNacimiento=new DateTime(2004,6,30), RutaImagen="images/lucia.jpg"}
+        };
+    }
+}

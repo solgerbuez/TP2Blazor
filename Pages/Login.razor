@@ -1,0 +1,58 @@
+﻿@page "/login"
+
+<div class="login-box">
+
+    <h3 class="mb-4">Control de Acceso</h3>
+
+    <div class="mb-3">
+        <label>Usuario</label>
+
+        <input class="form-control"
+               @bind="usuario" />
+    </div>
+
+    <div class="mb-3">
+        <label>Contraseña</label>
+
+        <input type="password"
+               class="form-control"
+               @bind="password" />
+    </div>
+
+    <button class="btn btn-primary w-100"
+            @onclick="ValidarLogin">
+        Ingresar
+    </button>
+
+    @if (!string.IsNullOrEmpty(mensaje))
+    {
+        <div class="alert @(exito ? "alert-success" : "alert-danger") mt-3">
+            @mensaje
+        </div>
+    }
+
+</div>
+
+@code {
+
+    string usuario = "";
+    string password = "";
+
+    string mensaje = "";
+
+    bool exito = false;
+
+    void ValidarLogin()
+    {
+        if (usuario == "alumno" && password == "1234")
+        {
+            mensaje = "Acceso correcto";
+            exito = true;
+        }
+        else
+        {
+            mensaje = "Usuario o contraseña incorrectos";
+            exito = false;
+        }
+    }
+}
